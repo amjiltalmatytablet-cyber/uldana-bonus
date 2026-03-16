@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="kk" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Airways | Әуе билеттері</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        emerald: '#10b981',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); }
+        .dark .glass { background: rgba(15, 23, 42, 0.8); }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+    <div id="toast" class="fixed top-5 right-5 z-50 transform translate-x-full transition-transform duration-300 bg-emerald-500 text-white px-6 py-3 rounded-lg shadow-xl opacity-0">
+        Әрекет сәтті орындалды!
+    </div>
+
+    <nav class="sticky top-0 z-40 w-full glass border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-sky-500 to-emerald-500 bg-clip-text text-transparent">
+                K-Airways
+            </h1>
+            <div class="flex items-center gap-4">
+                <button id="themeToggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    🌙
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="py-12 px-4 bg-gradient-to-b from-sky-100 to-slate-50 dark:from-slate-800 dark:to-slate-900">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-extrabold mb-6">Арман қалаңызға билет табыңыз</h2>
+            <div class="flex flex-col md:flex-row gap-2 p-2 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl">
+                <input type="text" id="searchInput" placeholder="Қай қалаға барасыз?" class="flex-1 p-4 rounded-xl bg-transparent outline-none border-none">
+                <select id="categoryFilter" class="p-4 bg-transparent outline-none border-l dark:border-slate-700">
+                    <option value="Барлығы">Барлық санаттар</option>
+                    <option value="Еуропа">Еуропа</option>
+                    <option value="Азия">Азия</option>
+                    <option value="Америка">Америка</option>
+                    <option value="Қазақстан">Қазақстан</option>
+                </select>
+                <button class="bg-sky-500 hover:bg-sky-600 text-white px-8 py-4 rounded-xl font-bold transition">Іздеу</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12">
+        <div id="ticketContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            </div>
+    </main>
+
+    <div id="modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-800 max-w-2xl w-full rounded-3xl overflow-hidden shadow-2xl transform transition-all">
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-10 text-center text-slate-500">
+        <p>© 2026 K-Airways. Барлық құқықтар қорғалған.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
